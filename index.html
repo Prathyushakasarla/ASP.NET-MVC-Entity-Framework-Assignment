@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insurance Quote System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .header {
+            background: linear-gradient(135deg, #0062cc, #0095ff);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .card-header {
+            background-color: #f1f8ff;
+            font-weight: 600;
+        }
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .btn-primary {
+            background-color: #0062cc;
+            border-color: #005cbf;
+        }
+        .table thead th {
+            background-color: #0062cc;
+            color: white;
+        }
+        .quote-result {
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .nav-tabs .nav-link.active {
+            font-weight: bold;
+            border-bottom: 3px solid #0062cc;
+        }
+    </style>
+</head>
+<body>
+    <div class="header text-center">
+        <h1>Insurance Quote System</h1>
+        <p class="lead">Get your auto insurance quote in minutes</p>
+    </div>
+
+    <div class="container">
+        <ul class="nav nav-tabs mb-4 justify-content-center" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="create-tab" data-bs-toggle="tab" data-bs-target="#create" type="button" role="tab">Get Quote</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="admin-tab" data-bs-toggle="tab" data-bs-target="#admin" type="button" role="tab">Admin View</button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="myTabContent">
+            <!-- Create Quote Tab -->
+            <div class="tab-pane fade show active" id="create" role="tabpanel">
+                <div class="card form-container">
+                    <div class="card-header">
+                        <h5 class="mb-0">Enter Your Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="insureeForm">
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="firstName" class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="lastName" class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="dateOfBirth" class="form-label">Date of Birth</label>
+                                    <input type="date" class="form-control" id="dateOfBirth" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="carYear" class="form-label">Car Year</label>
+                                    <input type="number" class="form-control" id="carYear" min="1900" max="2023" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="carMake" class="form-label">Car Make</label>
+                                    <input type="text" class="form-control" id="carMake" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="carModel" class="form-label">Car Model</label>
+                                    <input type="text" class="form-control" id="carModel" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="speedingTickets" class="form-label">Number of Speeding Tickets</label>
+                                    <input type="number" class="form-control" id="speedingTickets" min="0" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Have you ever had a DUI?</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="dui" id="duiYes" value="yes">
+                                        <label class="form-check-label" for="duiYes">Yes</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="dui" id="duiNo" value="no" checked>
+                                        <label class="form-check-label" for="duiNo">No</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Coverage Type</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="coverage" id="coverageFull" value="full" checked>
+                                        <label class="form-check-label" for="coverageFull">Full Coverage</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="coverage" id="coverageLiability" value="liability">
+                                        <label class="form-check-label" for="coverageLiability">Liability</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button type="button" class="btn btn-primary" onclick="calculateQuote()">Calculate Quote</button>
+                            
+                            <div id="quoteResult" class="quote-result mt-4" style="display: none;">
+                                <h4>Your Monthly Quote: <span id="quoteAmount" class="text-success">$0.00</span></h4>
+                                <p class="mb-0">Thank you for your submission. Your information has been saved.</p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Admin View Tab -->
+            <div class="tab-pane fade" id="admin" role="tabpanel">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">All Insurance Quotes</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>First Name</th>
+                                        <th>Last Name</th>
+                                        <th>Email</th>
+                                        <th>Quote Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>John</td>
+                                        <td>Doe</td>
+                                        <td>john.doe@example.com</td>
+                                        <td>$125.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Jane</td>
+                                        <td>Smith</td>
+                                        <td>jane.smith@example.com</td>
+                                        <td>$85.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Robert</td>
+                                        <td>Johnson</td>
+                                        <td>robert@example.com</td>
+                                        <td>$150.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sarah</td>
+                                        <td>Williams</td>
+                                        <td>sarah@example.com</td>
+                                        <td>$210.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Michael</td>
+                                        <td>Brown</td>
+                                        <td>michael@example.com</td>
+                                        <td>$175.00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function calculateQuote() {
+            // Get form values
+            const dob = new Date(document.getElementById('dateOfBirth').value);
+            const age = new Date().getFullYear() - dob.getFullYear();
+            const carYear = parseInt(document.getElementById('carYear').value);
+            const carMake = document.getElementById('carMake').value.toLowerCase();
+            const carModel = document.getElementById('carModel').value.toLowerCase();
+            const speedingTickets = parseInt(document.getElementById('speedingTickets').value);
+            const hasDUI = document.getElementById('duiYes').checked;
+            const isFullCoverage = document.getElementById('coverageFull').checked;
+            
+            // Base rate
+            let quote = 50;
+            
+            // Age calculations
+            if (age <= 18) {
+                quote += 100;
+            } else if (age >= 19 && age <= 25) {
+                quote += 50;
+            } else {
+                quote += 25;
+            }
+            
+            // Car year calculations
+            if (carYear < 2000) {
+                quote += 25;
+            } else if (carYear > 2015) {
+                quote += 25;
+            }
+            
+            // Car make calculations
+            if (carMake === 'porsche') {
+                quote += 25;
+                
+                // Check for specific Porsche model
+                if (carModel === '911 carrera') {
+                    quote += 25;
+                }
+            }
+            
+            // Speeding tickets
+            quote += (speedingTickets * 10);
+            
+            // DUI adjustment
+            if (hasDUI) {
+                quote *= 1.25;
+            }
+            
+            // Coverage type adjustment
+            if (isFullCoverage) {
+                quote *= 1.5;
+            }
+            
+            // Display the result
+            document.getElementById('quoteAmount').textContent = '$' + quote.toFixed(2);
+            document.getElementById('quoteResult').style.display = 'block';
+            
+            // Scroll to result
+            document.getElementById('quoteResult').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Simple form validation for demo purposes
+        document.getElementById('insureeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            calculateQuote();
+        });
+    </script>
+</body>
+</html>
